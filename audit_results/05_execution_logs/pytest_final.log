@@ -1,0 +1,52 @@
+============================= test session starts =============================
+platform win32 -- Python 3.11.15, pytest-8.0.0, pluggy-1.7.0 -- E:\freelancer\stinace\task1_0926_validation_work\.venv\Scripts\python.exe
+cachedir: .pytest_cache
+rootdir: E:\freelancer\stinace\task1_0926_validation_work_updated\task1_0926_validation_work\data-analyst
+plugins: anyio-4.16.0, platformdirs-4.15.1, cov-4.1.0
+collecting ... collected 43 items
+
+tests/test_cleaning.py::test_ipv4_validation PASSED                      [  2%]
+tests/test_cleaning.py::test_port_validation PASSED                      [  4%]
+tests/test_cleaning.py::test_bytes_validation PASSED                     [  6%]
+tests/test_cleaning.py::test_timestamp_validation PASSED                 [  9%]
+tests/test_cleaning.py::test_validation_priority_and_conflicting_duplicate PASSED [ 11%]
+tests/test_cleaning.py::test_missing_bytes_imputation PASSED             [ 13%]
+tests/test_cleaning.py::test_stop_threshold_inclusive_boundary PASSED    [ 16%]
+tests/test_cleaning.py::test_stop_threshold_above_five_percent PASSED    [ 18%]
+tests/test_cleaning.py::test_atomic_write_outputs PASSED                 [ 20%]
+tests/test_cleaning.py::test_actual_dataset_counts PASSED                [ 23%]
+tests/test_cleaning.py::test_actual_dataset_no_invalid_clean_rows PASSED [ 25%]
+tests/test_cleaning.py::test_scorecard_occurrences PASSED                [ 27%]
+tests/test_integration.py::test_parquet_roundtrip_and_counts PASSED      [ 30%]
+tests/test_integration.py::test_sql_schema_staging_analytics PASSED      [ 32%]
+tests/test_integration.py::test_sql_vs_pandas_reconciliation PASSED      [ 34%]
+tests/test_integration.py::test_metrics_yaml_valid PASSED                [ 37%]
+tests/test_integration.py::test_examples_sql_runs PASSED                 [ 39%]
+tests/test_integration.py::test_dashboard_module_imports PASSED          [ 41%]
+tests/test_regression_validation.py::test_stop_499 PASSED                [ 44%]
+tests/test_regression_validation.py::test_stop_500 PASSED                [ 46%]
+tests/test_regression_validation.py::test_stop_501 PASSED                [ 48%]
+tests/test_regression_validation.py::test_empty_input PASSED             [ 51%]
+tests/test_regression_validation.py::test_enforce_stop PASSED            [ 53%]
+tests/test_regression_validation.py::test_port_bounds PASSED             [ 55%]
+tests/test_regression_validation.py::test_bytes_invalid PASSED           [ 58%]
+tests/test_regression_validation.py::test_nonnumeric_bytes PASSED        [ 60%]
+tests/test_regression_validation.py::test_negative_bytes PASSED          [ 62%]
+tests/test_regression_validation.py::test_raw_port_preserved PASSED      [ 65%]
+tests/test_regression_validation.py::test_missing_port PASSED            [ 67%]
+tests/test_regression_validation.py::test_dup_smallest_id PASSED         [ 69%]
+tests/test_regression_validation.py::test_dashboard_empty PASSED         [ 72%]
+tests/test_regression_validation.py::test_sql_per_group PASSED           [ 74%]
+tests/test_regression_validation.py::test_port_leading_zero_dedup PASSED [ 76%]
+tests/test_regression_validation.py::test_none_nan_bytes_imputed PASSED  [ 79%]
+tests/test_regression_validation.py::test_int64_max_bytes_with_missing PASSED [ 81%]
+tests/test_regression_validation.py::test_even_median_rounding_consistent PASSED [ 83%]
+tests/test_regression_validation.py::test_dashboard_normalize_date_range_and_labels PASSED [ 86%]
+tests/test_regression_validation.py::test_write_outputs_rollback_on_failure PASSED [ 88%]
+tests/test_regression_validation.py::test_write_outputs_no_previous_fail_on_clean_publish_leaves_no_outputs PASSED [ 90%]
+tests/test_regression_validation.py::test_write_outputs_no_previous_fail_on_quarantine_publish_rolls_back_clean PASSED [ 93%]
+tests/test_regression_validation.py::test_write_outputs_previous_files_fail_on_quarantine_backup_keeps_both_old PASSED [ 95%]
+tests/test_regression_validation.py::test_quarantine_bytes_raw_preserved PASSED [ 97%]
+tests/test_regression_validation.py::test_scorecard_uses_exact_integer_bytes PASSED [100%]
+
+============================= 43 passed in 10.73s =============================

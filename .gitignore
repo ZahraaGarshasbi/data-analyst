@@ -1,0 +1,40 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Jupyter
+.ipynb_checkpoints/
+
+# Data (provided input — do not commit)
+network_logs_dirty.csv
+# Parquet deliverables are intentionally committed; ignore other parquet artifacts
+*.parquet
+!data/clean_network_logs.parquet
+!data/quarantine_logs.parquet
+*.joblib
+*.json
+
+# Local analytics database
+*.duckdb
+*.duckdb.wal
+*.sqlite
+*.sqlite3
+*.db
+
+# Dashboard / report outputs
+reports/*.html
+dashboards/.streamlit/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Environment
+.env
+.env.local
+.venv/
+venv/

@@ -1,0 +1,104 @@
+version: 1
+source_models:
+  stg_network_logs:
+    grain: one row per valid network event
+    source: data/clean_network_logs.parquet
+  mart_daily_network_stats:
+    grain: one row per (event_date, src_ip)
+    source: stg_network_logs
+
+metrics:
+  - name: total_events
+    business_meaning: Number of valid network events.
+    grain: event_date, src_ip
+    formula: COUNT(*) in stg_network_logs, or SUM(total_events) in the mart.
+    source_table: mart_daily_network_stats
+    numerator: total_events
+    denominator: none
+    null_handling: no nulls expected in the event count
+    filters: cleaned events only; quarantined rows excluded
+    caveats: excludes 918 quarantined rows
+
+  - name: total_bytes
+    business_meaning: Volume of traffic in bytes.
+    grain: event_date, src_ip
+    formula: SUM(bytes)
+    source_table: mart_daily_network_stats
+    numerator: bytes
+    denominator: none
+    null_handling: NULL bytes are ignored by SUM; 35 missing values were imputed with the batch median
+    filters: cleaned events only
+    caveats: 35 imputed values affect this metric by 181,579,020 bytes
+
+  - name: avg_bytes
+    business_meaning: Average bytes per event.
+    grain: event_date, src_ip
+    formula: AVG(bytes)
+    source_table: mart_daily_network_stats
+    numerator: SUM(bytes)
+    denominator: COUNT(bytes) non-null events
+    null_handling: NULL bytes are ignored
+    filters: cleaned events only
+    caveats: not the same as total_bytes / total_events when bytes are missing
+
+  - name: error_events
+    business_meaning: Events with status TIMEOUT or RESET.
+    grain: event_date, src_ip
+    formula: COUNT(*) FILTER (WHERE status IN ('TIMEOUT', 'RESET'))
+    source_table: mart_daily_network_stats
+    numerator: events with status TIMEOUT or RESET
+    denominator: none
+    null_handling: UNKNOWN status is not an error
+    filters: cleaned events only
+    caveats: UNKNOWN rows remain in the denominator of error_rate
+
+  - name: error_rate
+    business_meaning: Share of events that are TIMEOUT or RESET.
+    grain: event_date, src_ip, or any rollup
+    formula: error_events / total_events
+    source_table: mart_daily_network_stats
+    numerator: error_events
+    denominator: total_events
+    null_handling: denominator is all clean events, including UNKNOWN
+    filters: cleaned events only
+    caveats: do not exclude UNKNOWN from the denominator
+
+  - name: distinct_src_ips
+    business_meaning: Number of distinct source IP addresses.
+    grain: event_date or rollup
+    formula: COUNT(DISTINCT src_ip)
+    source_table: stg_network_logs or mart_daily_network_stats
+    numerator: distinct src_ip values
+    denominator: none
+    null_handling: none
+    filters: cleaned events only
+    caveats: src_ip is nearly unique per row in this dataset, so this metric approximates event count
+
+  - name: malicious_share
+    business_meaning: Share of events labeled malicious.
+    grain: event_date or segment
+    formula: COUNT(*) FILTER (WHERE label = 'malicious') / COUNT(*)
+    source_table: stg_network_logs
+    numerator: events with label = malicious
+    denominator: all clean events
+    null_handling: none
+    filters: cleaned events only
+    caveats: labels may be independent of observable features; report as descriptive only
+
+  - name: moving_avg_7d_events
+    business_meaning: 7-day trailing moving average of daily total events.
+    grain: event_date
+    formula: AVG(daily_events) over the current and 6 preceding days on a complete date spine
+    source_table: mart_daily_network_stats
+    numerator: daily_events
+    denominator: up to 7 days (1..6 days on initial boundary days; 7 days thereafter, including zero-event days)
+    null_handling: missing days are filled with zero
+    filters: cleaned events only
+    caveats: use a complete date spine so gaps are not dropped; initial 6 days use partial trailing windows
+guardrails:
+  - Use the mart for daily KPIs; do not recompute from raw.
+  - Use the official error definition; TIMEOUT and RESET only.
+  - Keep UTC dates; do not mix time zones.
+  - Do not mix raw and mart grains in one query.
+  - Report quarantine impact when presenting any KPI.
+  - Treat malicious_share as descriptive because label quality is uncertain.
