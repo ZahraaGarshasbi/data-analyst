@@ -2,6 +2,34 @@
 
 Analytics and reporting project for network traffic. Focus on data quality, SQL, descriptive and diagnostic analysis, visualization, and stakeholder communication.
 
+## What is in this repository
+
+This repository contains the full take-home deliverable: the task specification, the data dictionary, the cleaning code, the SQL analytics layer, the notebooks, the dashboard, the reports, the metric definitions, and the tests.
+
+- Problem description and requirements: `CANDIDATE_TASK_SPEC.md`.
+- Dataset schema, cleaning rules, and required queries: `DATA_DICTIONARY.md`.
+- The raw input file `network_logs_dirty.csv` is **not** committed, per the task rules (see `.gitignore`). The cleaned outputs and the notebooks reproduce the pipeline from that file.
+- Optional audit trail: `audit_results/` (packaged with the code).
+
+## Repository structure
+
+```
+data-analyst/
+├── data/                 # cleaning.py + clean/quarantine Parquet outputs
+├── sql/                  # schema.sql, staging.sql, analytics.sql
+├── notebooks/            # 01 profiling/cleaning, 02 KPI, 03 segmentation, 04 dashboard/reporting
+├── dashboards/           # Streamlit app (app.py)
+├── metrics/              # definitions.yml + examples.sql (semantic layer)
+├── reports/              # data quality, analysis, executive summary, recommendations, governance, figures/
+├── tests/                # pytest suite
+├── audit_results/        # audit trail and execution logs
+├── requirements.txt
+├── requirements-dev.txt
+├── CANDIDATE_TASK_SPEC.md
+├── DATA_DICTIONARY.md
+└── README.md
+```
+
 ## Prerequisites
 
 - Python 3.10+ (tested with 3.11.15)
